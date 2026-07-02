@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  triage-backend:
+    build: .
+    container_name: stroke-triage-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - GOOGLE_CLOUD_PROJECT=phonic-embassy-474106-i3
+      - GOOGLE_CLOUD_LOCATION=global
+      - GOOGLE_GENAI_USE_VERTEXAI=True
+      - SCAN_DIRECTORY=scans
+      - AUDIT_LOG_PATH=audit.log
+      - OBFUSCATION_SALT=neuro_triage_secure_salt_2026
+    volumes:
+      - ./scans:/code/scans
+      - ./audit.log:/code/audit.log
+    restart: unless-stopped
+
+  mcp-server:
+    build: .
+    container_name: stroke-triage-mcp
+    command: ["uv", "run", "python", "mcp_server.py"]
+    ports:
+      - "8012:8012"
+    environment:
+      - GOOGLE_CLOUD_PROJECT=phonic-embassy-474106-i3
+      - GOOGLE_CLOUD_LOCATION=global
+      - GOOGLE_GENAI_USE_VERTEXAI=True
+      - SCAN_DIRECTORY=scans
+      - AUDIT_LOG_PATH=audit.log
+      - OBFUSCATION_SALT=neuro_triage_secure_salt_2026
+      # Configure FastMCP to run over Server-Sent Events (SSE) instead of stdio
+      - MCP_TRANSPORT=sse
+      - FASTMCP_HOST=0.0.0.0
+      - FASTMCP_PORT=8012
+    volumes:
+      - ./scans:/code/scans
+      - ./audit.log:/code/audit.log
+    restart: unless-stopped

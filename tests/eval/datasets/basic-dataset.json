@@ -1,0 +1,25 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "ischemic_early",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Triage patient PT-001"}]
+      }
+    },
+    {
+      "eval_case_id": "hemorrhagic",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Triage patient PT-002"}]
+      }
+    },
+    {
+      "eval_case_id": "normal",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Triage patient PT-004"}]
+      }
+    }
+  ]
+}
